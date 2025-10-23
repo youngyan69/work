@@ -23,8 +23,19 @@ function calculate() {
       })
       .then(response => response.json())
       .then(data => {
-        console.log("display.value", data.result);
+        if (data.result !== undefined){
+          document.getElementById('display').value = data.result;
+        }else if (data.error){
+           document.getElementById('display').value = data.error;
+        }
+        console.log(data.result);
       })
+      
+      .catch(error => {
+    document.getElementById('display').value = 'Error';
+    console.error('Fetch error:', error);
+  });
+
     
   } catch (error) {
     display.value = 'Error';
